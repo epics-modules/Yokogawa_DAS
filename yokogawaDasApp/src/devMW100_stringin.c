@@ -25,29 +25,27 @@
 #include "devMW100_common.h"
 
 /*Create the dset for devMW100_stringin */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_stringin();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct stringinRecord *pmwstringin);
+static long get_ioint_info(int cmd, struct stringinRecord *pmwstringin, IOSCANPVT *ppvt);
+static long read_stringin(struct stringinRecord *pmwstringin);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_stringin;
-  DEVSUPFUN	special_linconv;
-} devMW100_stringin = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct stringinRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct stringinRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_stringin)(struct stringinRecord *prec);
+} devMW100StringinDset;
+devMW100StringinDset devMW100_stringin = 
   {
-    6,
+    5,
     NULL,
     init,
     init_record,
     get_ioint_info,
-    read_stringin,
-    NULL /* special_linconv */
+    read_stringin
   };
 epicsExportAddress(dset,devMW100_stringin);
 

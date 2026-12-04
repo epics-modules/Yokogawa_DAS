@@ -25,20 +25,20 @@
 #include "devGM10_common.h"
 
 /*Create the dset for devGM10_mbbi */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_mbbi();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct mbbiRecord *pgmmbbi);
+static long get_ioint_info(int cmd, struct mbbiRecord *pgmmbbi, IOSCANPVT *ppvt);
+static long read_mbbi(struct mbbiRecord *pgmmbbi);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_mbbi;
-} devGM10_mbbi = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct mbbiRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct mbbiRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_mbbi)(struct mbbiRecord *prec);
+} devGM10MbbiDset;
+devGM10MbbiDset devGM10_mbbi = 
   {
     5,
     NULL,

@@ -25,20 +25,20 @@
 #include "devGM10_common.h"
 
 /*Create the dset for devGM10_longin */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_longin();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct longinRecord *pgmlongin);
+static long get_ioint_info(int cmd, struct longinRecord *pgmlongin, IOSCANPVT *ppvt);
+static long read_longin(struct longinRecord *pgmlongin);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_longin;
-} devGM10_longin = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct longinRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct longinRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_longin)(struct longinRecord *prec);
+} devGM10LonginDset;
+devGM10LonginDset devGM10_longin = 
   {
     5,
     NULL,

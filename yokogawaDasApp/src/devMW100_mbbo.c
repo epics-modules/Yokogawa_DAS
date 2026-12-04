@@ -26,20 +26,20 @@
 
 
 /*Create the dset for devMW100_mbbo */
-static long init();
-static long init_record();
+static long init(int pass);
+static long init_record(struct mbboRecord *pmwmbbo);
 /* static long get_ioint_info(); */
-static long write_mbbo();
-/* static long special_linconv(); */
-struct 
-{
+static long write_mbbo(struct mbboRecord *pmwmbbo);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	write_mbbo;
-} devMW100_mbbo = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct mbboRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct mbboRecord *prec, IOSCANPVT *ppvt);
+  long		(*write_mbbo)(struct mbboRecord *prec);
+} devMW100MbboDset;
+devMW100MbboDset devMW100_mbbo = 
   {
     5,
     NULL,

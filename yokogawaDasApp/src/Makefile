@@ -4,6 +4,10 @@ include $(TOP)/configure/CONFIG
 #----------------------------------------
 #  ADD MACRO DEFINITIONS BELOW HERE
 
+# Use the typed dset/rset tables so device support needs no function-pointer casts
+USR_CFLAGS += -DUSE_TYPED_RSET
+USR_CFLAGS += -DUSE_TYPED_DSET
+
 # Install cfg declaration file for downstream IOC dependency resolution
 CFG += YOKOGAWA_DAS_DEPS
 

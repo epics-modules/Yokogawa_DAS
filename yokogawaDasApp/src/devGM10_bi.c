@@ -25,20 +25,20 @@
 #include "devGM10_common.h"
 
 /*Create the dset for devGM10_bi */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_bi();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct biRecord *pgmbi);
+static long get_ioint_info(int cmd, struct biRecord *pgmbi, IOSCANPVT *ppvt);
+static long read_bi(struct biRecord *pgmbi);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_bi;
-} devGM10_bi = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct biRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct biRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_bi)(struct biRecord *prec);
+} devGM10BiDset;
+devGM10BiDset devGM10_bi = 
   {
     5,
     NULL,

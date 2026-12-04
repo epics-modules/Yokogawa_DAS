@@ -25,20 +25,20 @@
 #include "devGM10_common.h"
 
 /*Create the dset for devGM10_ao */
-static long init();
-static long init_record();
-static long write_ao();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct aoRecord *pgmao);
+static long write_ao(struct aoRecord *pgmao);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	write_ao;
-  DEVSUPFUN	special_linconv;
-} devGM10_ao = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct aoRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct aoRecord *prec, IOSCANPVT *ppvt);
+  long		(*write_ao)(struct aoRecord *prec);
+  long		(*special_linconv)(struct aoRecord *prec, int after);
+} devGM10AoDset;
+devGM10AoDset devGM10_ao = 
   {
     6,
     NULL,

@@ -25,20 +25,20 @@
 #include "devMW100_common.h"
 
 /*Create the dset for devMW100_bi */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_bi();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct biRecord *pmwbi);
+static long get_ioint_info(int cmd, struct biRecord *pmwbi, IOSCANPVT *ppvt);
+static long read_bi(struct biRecord *pmwbi);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_bi;
-} devMW100_bi = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct biRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct biRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_bi)(struct biRecord *prec);
+} devMW100BiDset;
+devMW100BiDset devMW100_bi = 
   {
     5,
     NULL,

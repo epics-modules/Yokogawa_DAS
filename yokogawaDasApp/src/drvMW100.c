@@ -126,14 +126,15 @@ static int unscaled_value( double value, char scale)
 /////////////////////////////////////
 
 
-LOCAL long mw100_report();
-LOCAL long mw100_init();
+LOCAL long mw100_report(int level);
+LOCAL long mw100_init(void);
 
+/* Typed driver support entry table, so the entries need no casts */
 struct 
 {
   long number;
-  DRVSUPFUN report;
-  DRVSUPFUN init;
+  long (*report)(int level);
+  long (*init)(void);
 } drvMW100 = { 2, mw100_report, mw100_init };
 
 epicsExportAddress(drvet,drvMW100);
@@ -451,7 +452,7 @@ static struct queue_link *mw100_queue_list = NULL;
 
 
 
-LOCAL long mw100_init()
+LOCAL long mw100_init(void)
 {
   return 0;
 }
@@ -1399,7 +1400,7 @@ static void *queue_func(void *arg)
 {
   struct devqueue *dq;
   struct req_pkt *pkt;
-  struct rset *prset;
+  rset *prset;
 
   dq = arg;
   while(1)
@@ -1417,7 +1418,7 @@ static void *queue_func(void *arg)
 
       if( pkt->precord != NULL)
         {
-          prset = (struct rset *) (pkt->precord->rset);
+          prset = pkt->precord->rset;
           dbScanLock(pkt->precord);
           (*prset->process)(pkt->precord);
           dbScanUnlock(pkt->precord);

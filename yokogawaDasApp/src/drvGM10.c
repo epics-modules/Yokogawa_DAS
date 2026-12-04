@@ -120,14 +120,15 @@ struct module
 /////////////////////////////////////
 
 
-LOCAL long gm10_report();
-LOCAL long gm10_init();
+LOCAL long gm10_report(int level);
+LOCAL long gm10_init(void);
 
+/* Typed driver support entry table, so the entries need no casts */
 struct 
 {
   long number;
-  DRVSUPFUN report;
-  DRVSUPFUN init;
+  long (*report)(int level);
+  long (*init)(void);
 } drvGM10 = { 2, gm10_report, gm10_init };
 
 epicsExportAddress(drvet,drvGM10);
@@ -257,7 +258,7 @@ static struct queue_link *gm10_queue_list = NULL;
 
 
 
-LOCAL long gm10_init()
+LOCAL long gm10_init(void)
 {
   return 0;
 }
@@ -1312,7 +1313,7 @@ static void *queue_func(void *arg)
 {
   struct devqueue *dq;
   struct req_pkt *pkt;
-  struct rset *prset;
+  rset *prset;
 
   dq = arg;
   while(1)
@@ -1330,7 +1331,7 @@ static void *queue_func(void *arg)
 
       if( pkt->precord != NULL)
         {
-          prset = (struct rset *) (pkt->precord->rset);
+          prset = pkt->precord->rset;
           dbScanLock(pkt->precord);
           (*prset->process)(pkt->precord);
           dbScanUnlock(pkt->precord);

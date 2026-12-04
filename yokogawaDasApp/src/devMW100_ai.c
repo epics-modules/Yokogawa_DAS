@@ -25,21 +25,21 @@
 #include "devMW100_common.h"
 
 /*Create the dset for devMW100_ai */
-static long init();
-static long init_record();
-static long get_ioint_info();
-static long read_ai();
-/* static long special_linconv(); */
-struct 
-{
+static long init(int pass);
+static long init_record(struct aiRecord *pmwai);
+static long get_ioint_info(int cmd, struct aiRecord *pmwai, IOSCANPVT *ppvt);
+static long read_ai(struct aiRecord *pmwai);
+/* Typed device support entry table, so the entries need no casts */
+typedef struct {
   long		number;
-  DEVSUPFUN	report;
-  DEVSUPFUN	init;
-  DEVSUPFUN	init_record;
-  DEVSUPFUN	get_ioint_info;
-  DEVSUPFUN	read_ai;
-  DEVSUPFUN	special_linconv;
-} devMW100_ai = 
+  long		(*report)(int level);
+  long		(*init)(int pass);
+  long		(*init_record)(struct aiRecord *prec);
+  long		(*get_ioint_info)(int cmd, struct aiRecord *prec, IOSCANPVT *ppvt);
+  long		(*read_ai)(struct aiRecord *prec);
+  long		(*special_linconv)(struct aiRecord *prec, int after);
+} devMW100AiDset;
+devMW100AiDset devMW100_ai = 
   {
     6,
     NULL,
