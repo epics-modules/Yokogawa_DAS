@@ -13,9 +13,11 @@ nav_order: 2
 - TOC
 {:toc}
 
-## Unreleased
+## Release 2-0-3
 
 - **Build fix** -- Fixed C23 build issues.
+- **Automated Dependencies** -- Set up cfg file for automated dependencies in downstream Makefiles
+- **IOC Build Flag** -- Example IOC is now gated by BUILD_IOCS=NO, which can be changed with a CONFIG_SITE.local file
 
 ## Release 2-0-2
 
